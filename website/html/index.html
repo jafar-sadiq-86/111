@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ShopSmart</title>
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h1>Welcome Back 👋</h1>
+      <p class="subtitle">Login to your account</p>
+
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+
+      <button id="loginBtn">Login</button>
+
+      <p class="switch">Don't have an account? 
+        <a href="signup.html">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        localStorage.setItem("userEmail", user.email);
+        localStorage.setItem("accountType", user.accountType);
+        alert("✅ Login successful!");
+        window.location.href = "home.html";
+      } else {
+        alert("❌ Invalid email or password.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | ShopSmart</title>
+  <link rel="stylesheet" href="../css/products.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">ShopSmart ⌚</div>
+  <ul class="nav-links">
+    <li><a href="home.html" class="active">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <!-- Search icon -->
+    <i class="fa-solid fa-magnifying-glass" id="search-icon" title="Search"></i>
+
+    <!-- Profile icon -->
+    <i class="fa-solid fa-user" id="profile-icon" title="Profile"></i>
+
+    <!-- Cart icon -->
+    <a href="cart.html">
+      <i class="fa-solid fa-cart-shopping" id="cart-icon" title="Cart"></i>
+    </a>
+  </div>
+</nav>
+
+
+  <!-- ===== CART SECTION ===== -->
+  <section class="cart-section">
+    <h2>My Cart</h2>
+    <div id="cartList"></div>
+    <p class="cart-total">Total: $<span id="cartTotal">0</span></p>
+    <button id="checkoutBtn">Proceed to Checkout</button>
+  </section>
+
+  <!-- ===== PROFILE SECTION ===== -->
+  <section class="profile-section">
+    <h2>My Profile</h2>
+    <p id="userName"></p>
+    <p id="userEmail"></p>
+    <h3>My Orders</h3>
+    <ul id="userOrders"></ul>
+    <button id="logoutBtn">Logout</button>
+  </section>
+
+  <script src="../js/cart.js"></script>
+</body>
+</html>

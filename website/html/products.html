@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | ShopSmart</title>
+
+  <!-- Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="../css/products.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">ShopSmart ⌚</div>
+  <ul class="nav-links">
+    <li><a href="home.html" class="active">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <!-- Search icon -->
+    <i class="fa-solid fa-magnifying-glass" id="search-icon" title="Search"></i>
+
+    <!-- Profile icon -->
+    <i class="fa-solid fa-user" id="profile-icon" title="Profile"></i>
+
+    <!-- Cart icon -->
+    <a href="cart.html">
+      <i class="fa-solid fa-cart-shopping" id="cart-icon" title="Cart"></i>
+    </a>
+  </div>
+</nav>
+
+
+  <!-- ===== BRAND FILTER TABS ===== -->
+  <section class="brand-section">
+    <button class="brand-btn active" data-brand="all">All</button>
+    <button class="brand-btn" data-brand="Rolex">Rolex</button>
+    <button class="brand-btn" data-brand="Omega">Omega</button>
+    <button class="brand-btn" data-brand="Casio">Casio</button>
+    <button class="brand-btn" data-brand="Tag Heuer">Tag Heuer</button>
+    <button class="brand-btn" data-brand="Titan">Titan</button>
+  </section>
+
+  <!-- ===== PRODUCT GRID ===== -->
+  <section class="products-container" id="productList"></section>
+
+  <!-- ===== PROFILE SECTION ===== -->
+  <section class="profile-section" id="profileSection">
+    <h2>Your Profile</h2>
+    <p><strong>Name:</strong> <span id="userName"></span></p>
+    <p><strong>Email:</strong> <span id="userEmail"></span></p>
+    <p><strong>Account Type:</strong> <span id="userType"></span></p>
+    <h3>My Orders:</h3>
+    <ul id="userOrders" class="profile-orders"></ul>
+    <button id="logoutBtn">Logout</button>
+  </section>
+
+  <!-- ===== CART SECTION ===== -->
+  <section class="cart-section" id="cartSection">
+    <h2>My Cart</h2>
+    <div id="cartList"></div>
+    <p class="cart-total">Total: $<span id="cartTotal">0</span></p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section about">
+        <h3>About ShopSmart</h3>
+        <p>Your trusted destination for premium watch collections.</p>
+      </div>
+      <div class="footer-section links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@shopsmart.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: Chennai, Tamil Nadu</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 ShopSmart. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="../js/products.js"></script>
+  <script>
+    // Navbar icons functionality
+    document.getElementById("cartIcon").addEventListener("click", () => {
+      document.getElementById("cartSection").scrollIntoView({behavior: "smooth"});
+    });
+
+    document.getElementById("profileIcon").addEventListener("click", () => {
+      document.getElementById("profileSection").scrollIntoView({behavior: "smooth"});
+    });
+
+    document.getElementById("searchIcon").addEventListener("click", () => {
+      const term = prompt("Enter product name to search:");
+      if(term){
+        localStorage.setItem("searchTerm", term.toLowerCase());
+        window.location.href = "products.html";
+      }
+    });
+
+    // Display user info
+    const userEmail = localStorage.getItem("userEmail");
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const user = users.find(u => u.email === userEmail);
+    if(user){
+      document.getElementById("userName").innerText = user.name;
+      document.getElementById("userEmail").innerText = user.email;
+      document.getElementById("userType").innerText = user.accountType;
+
+      // Display orders
+      const ordersList = document.getElementById("userOrders");
+      if(user.orders && user.orders.length > 0){
+        user.orders.forEach(item => {
+          const li = document.createElement("li");
+          li.innerText = item.name + " - $" + item.price;
+          ordersList.appendChild(li);
+        });
+      } else {
+        ordersList.innerHTML = "<li>No orders yet</li>";
+      }
+    }
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userEmail");
+      alert("Logged out successfully!");
+      window.location.href = "index.html";
+    });
+
+    // Display cart items
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartList = document.getElementById("cartList");
+    const cartTotalElem = document.getElementById("cartTotal");
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "cart-item";
+
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" />
+        <div class="cart-item-details">
+          <p><strong>${item.name}</strong></p>
+          <p>Price: $${item.price}</p>
+          <p>Quantity: ${item.quantity}</p>
+        </div>
+        <button data-index="${index}">Remove</button>
+      `;
+      cartList.appendChild(div);
+
+      total += item.price * item.quantity;
+
+      // Remove button
+      div.querySelector("button").addEventListener("click", (e) => {
+        const idx = e.target.getAttribute("data-index");
+        cart.splice(idx, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        location.reload();
+      });
+    });
+
+    cartTotalElem.innerText = total.toFixed(2);
+  </script>
+</body>
+</html>

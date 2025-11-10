@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup | ShopSmart</title>
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h1>Create Account 🛒</h1>
+      <p class="subtitle">Join our shopping community</p>
+
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" placeholder="Email" required>
+      <input type="password" id="signupPassword" placeholder="Password" required>
+
+      <select id="accountType">
+        <option value="Customer">Customer</option>
+        <option value="Seller">Seller</option>
+      </select>
+
+      <button id="signupBtn">Sign Up</button>
+
+      <p class="switch">Already have an account? 
+        <a href="index.html">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("signupBtn").addEventListener("click", () => {
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+      const accountType = document.getElementById("accountType").value;
+
+      if (!name || !email || !password) {
+        alert("⚠️ Please fill all fields.");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const exists = users.some(u => u.email === email);
+      if (exists) {
+        alert("❌ Email already registered!");
+        return;
+      }
+
+      users.push({ name, email, password, accountType, orders: [] });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("✅ Account created successfully!");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

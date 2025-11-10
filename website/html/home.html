@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSmart | Home</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <!-- Home CSS -->
+  <link rel="stylesheet" href="../css/home.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">ShopSmart ⌚</div>
+    <ul class="nav-links">
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <i class="fa-solid fa-magnifying-glass" id="search-icon" title="Search"></i>
+      <i class="fa-solid fa-user" id="profile-icon" title="Profile"></i>
+      <a href="cart.html"><i class="fa-solid fa-cart-shopping" id="cart-icon" title="Cart"></i></a>
+    </div>
+  </nav>
+
+  <!-- ===== Banner Slideshow ===== -->
+  <section class="banner">
+    <img src="../images/banner1.jpg" class="slide active" alt="Banner 1" />
+    <img src="../images/banner2.jpg" class="slide" alt="Banner 2" />
+    <img src="../images/banner3.jpg" class="slide" alt="Banner 3" />
+  </section>
+
+  <!-- ===== Featured Products ===== -->
+  <section class="featured">
+    <h2>Featured Watches</h2>
+    <div class="product-grid" id="productGrid">
+      <div class="product-card">
+        <img src="../images/watch1.jpg" alt="Watch 1" />
+        <h3>Rolex Submariner</h3>
+        <p>$12,999</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="../images/watch2.jpg" alt="Watch 2" />
+        <h3>Omega Seamaster</h3>
+        <p>$8,499</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="../images/watch3.jpg" alt="Watch 3" />
+        <h3>Tag Heuer Carrera</h3>
+        <p>$5,299</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="../images/watch4.jpg" alt="Watch 4" />
+        <h3>Casio G-Shock</h3>
+        <p>$199</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section about">
+        <h3>About ShopSmart</h3>
+        <p>Your trusted destination for premium watch collections.</p>
+      </div>
+      <div class="footer-section links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@shopsmart.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: Chennai, Tamil Nadu</p>
+        <p>Follow us:
+          <i class="fa-brands fa-facebook"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+        </p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 ShopSmart. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== Profile Popup ===== -->
+  <div class="popup" id="profile-popup">
+    <div class="popup-content">
+      <span id="close-popup">&times;</span>
+      <h2>Your Account</h2>
+      <p id="userName"></p>
+      <p id="userEmail"></p>
+      <h3>My Orders</h3>
+      <ul id="userOrders"></ul>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <!-- ===== Search Popup ===== -->
+  <div class="popup" id="search-popup">
+    <div class="popup-content">
+      <span id="close-search">&times;</span>
+      <h2>Search Products</h2>
+      <input type="text" id="searchInput" placeholder="Search for watches..." />
+    </div>
+  </div>
+
+  <!-- ===== JS ===== -->
+  <script src="../js/home.js"></script>
+</body>
+</html>
